@@ -1,0 +1,161 @@
+1. Introduction
+
+Kruskal’s Algorithm is a greedy algorithm used to find the Minimum Spanning Tree (MST) of a connected, undirected, weighted graph.
+An MST connects all vertices with minimum total edge weight and no cycles.
+
+Introduced by Joseph Kruskal in 1956, the algorithm is widely used in:
+
+Network design (LAN, telecommunication)
+
+Cluster analysis
+
+Approximation algorithms
+2. Research Motivation
+
+Graphs are widely used in computer science to model real-world systems—transportation, networking, electrical grids, etc.
+A common challenge is connecting all nodes with minimum cost, which requires an efficient algorithm to compute MST.
+
+Kruskal’s algorithm is preferred for:
+
+Sparse graphs
+
+Easy implementation
+
+Clear greedy strategy
+
+Efficient performance using Disjoint Set Union (Union-Find)
+3. Objective
+
+The objectives of this research are:
+
+To study Kruskal’s approach to constructing an MST.
+
+To implement the algorithm using Union–Find for cycle detection.
+
+To analyze its time and space complexity.
+
+To compare it with other MST algorithms (like Prim’s).
+
+4. Literature Review
+Key references in MST algorithms show:
+
+Kruskal (1956) introduced a greedy method for MST.
+
+Later works improved efficiency using:
+
+Disjoint Set Union (Union-Find)
+
+Path compression & union by rank
+
+Kruskal’s algorithm is optimal for sparse graphs & distributed systems.
+
+Other MST algorithms:
+
+Prim’s Algorithm (1957) – good for dense graphs.
+
+Borůvka’s Algorithm (1926) – parallelizable.
+5. Working Principle
+
+Kruskal’s Algorithm follows a greedy strategy:
+
+Sort all edges in ascending order of weight.
+
+Select edges one by one from smallest to largest.
+
+Include an edge only if it does not form a cycle.
+
+Stop when MST contains (V – 1) edges.
+
+Cycle detection is done using a Disjoint Set/Union-Find structure.
+
+6. Algorithm Steps
+Input:
+
+Connected, undirected, weighted graph G(V, E)
+
+Output:
+
+Minimum Spanning Tree (MST)
+
+Algorithm:
+1. Create a forest with each vertex as a separate tree.
+2. Sort all edges by increasing weight.
+3. For each edge (u, v) in sorted order:
+      If u and v belong to different sets:
+            Add edge to MST
+            Union their sets
+4. Return the MST
+7. Example
+Graph edges with weights:
+A–B(4), A–C(6), B–C(5), B–D(3), C–D(1)
+Sorted edges: (C–D:1), (B–D:3), (A–B:4), (B–C:5), (A–C:6)
+
+MST edges selected:
+
+C–D (1)
+
+B–D (3)
+
+A–B (4)
+
+Total Minimum Cost = 8
+
+8. Time and Space Complexity
+Without Union-Find:
+Sorting edges: O(E log E)
+
+Cycle checking: O(V)
+
+With Union-Find (efficient):
+
+Sorting edges: O(E log E)
+
+Union-Find operations: ≈ O(E α(V)) ≈ O(E)
+
+Overall Time Complexity:
+👉 O(E log E)
+
+Space Complexity:
+👉 O(V + E)
+9. Applications
+
+Kruskal’s algorithm is used in:
+
+Network design: laying cables, road connections
+
+Telecommunications: minimum-cost network routing
+
+Cluster analysis: forming clusters based on edge weights
+
+Electrical circuits: minimum wiring
+
+Computer networks: LAN design, internet backbone
+10. Advantages & Limitations
+Advantages:
+
+Easy to code
+
+Works well for sparse graphs
+
+Uses simple greedy approach
+
+Efficient with Union–Find
+
+Limitations:
+
+Slow for dense graphs
+
+Requires sorting all edges
+
+Needs Union-Find structure for efficiency
+11.Future Scope
+
+Enhancements and future directions include:
+
+Parallel/Distributed Kruskal’s algorithm
+
+Optimizing for very large graphs (Big Data, web graphs)
+
+GPU-based implementations
+
+Hybrid MST algorithms combining Kruskal + Prim
